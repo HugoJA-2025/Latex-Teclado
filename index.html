@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teclado Virtual LaTeX</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 10px;
+            background-color: #f5f5f5;
+        }
+        .keyboard-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 1.5em;
+        }
+        .tabs {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        .tab {
+            padding: 8px 15px;
+            background-color: #e0e0e0;
+            border: none;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+            cursor: pointer;
+        }
+        .tab.active {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .symbols-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 8px;
+        }
+        .symbol-btn {
+            padding: 10px;
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: all 0.2s;
+        }
+        .symbol-btn:hover {
+            background-color: #4CAF50;
+            color: white;
+            transform: scale(1.05);
+        }
+        .symbol-latex {
+            font-size: 0.7em;
+            color: #666;
+            margin-top: 3px;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="keyboard-container">
+        <h1>Teclado Virtual LaTeX</h1>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="openTab('matematicos')">Matemáticos</button>
+            <button class="tab" onclick="openTab('griegas')">Letras Griegas</button>
+            <button class="tab" onclick="openTab('flechas')">Flechas</button>
+            <button class="tab" onclick="openTab('otros')">Otros</button>
+        </div>
+        
+        <div id="matematicos" class="tab-content active">
+            <div class="symbols-grid">
+                <div class="symbol-btn" onclick="insertSymbol('\\pm')">± <span class="symbol-latex">\pm</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\times')">× <span class="symbol-latex">\times</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\div')">÷ <span class="symbol-latex">\div</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\cdot')">· <span class="symbol-latex">\cdot</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\leq')">≤ <span class="symbol-latex">\leq</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\geq')">≥ <span class="symbol-latex">\geq</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\neq')">≠ <span class="symbol-latex">\neq</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\approx')">≈ <span class="symbol-latex">\approx</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\equiv')">≡ <span class="symbol-latex">\equiv</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\propto')">∝ <span class="symbol-latex">\propto</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\infty')">∞ <span class="symbol-latex">\infty</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\partial')">∂ <span class="symbol-latex">\partial</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\nabla')">∇ <span class="symbol-latex">\nabla</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\forall')">∀ <span class="symbol-latex">\forall</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\exists')">∃ <span class="symbol-latex">\exists</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\in')">∈ <span class="symbol-latex">\in</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\notin')">∉ <span class="symbol-latex">\notin</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\subset')">⊂ <span class="symbol-latex">\subset</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\subseteq')">⊆ <span class="symbol-latex">\subseteq</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\cup')">∪ <span class="symbol-latex">\cup</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\cap')">∩ <span class="symbol-latex">\cap</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\emptyset')">∅ <span class="symbol-latex">\emptyset</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\angle')">∠ <span class="symbol-latex">\angle</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\perp')">⊥ <span class="symbol-latex">\perp</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\parallel')">∥ <span class="symbol-latex">\parallel</span></div>
+            </div>
+        </div>
+        
+        <div id="griegas" class="tab-content">
+            <div class="symbols-grid">
+                <div class="symbol-btn" onclick="insertSymbol('\\alpha')">α <span class="symbol-latex">\alpha</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\beta')">β <span class="symbol-latex">\beta</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\gamma')">γ <span class="symbol-latex">\gamma</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\delta')">δ <span class="symbol-latex">\delta</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\epsilon')">ε <span class="symbol-latex">\epsilon</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\zeta')">ζ <span class="symbol-latex">\zeta</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\eta')">η <span class="symbol-latex">\eta</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\theta')">θ <span class="symbol-latex">\theta</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\iota')">ι <span class="symbol-latex">\iota</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\kappa')">κ <span class="symbol-latex">\kappa</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\lambda')">λ <span class="symbol-latex">\lambda</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\mu')">μ <span class="symbol-latex">\mu</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\nu')">ν <span class="symbol-latex">\nu</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\xi')">ξ <span class="symbol-latex">\xi</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\pi')">π <span class="symbol-latex">\pi</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\rho')">ρ <span class="symbol-latex">\rho</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\sigma')">σ <span class="symbol-latex">\sigma</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\tau')">τ <span class="symbol-latex">\tau</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\upsilon')">υ <span class="symbol-latex">\upsilon</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\phi')">φ <span class="symbol-latex">\phi</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\chi')">χ <span class="symbol-latex">\chi</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\psi')">ψ <span class="symbol-latex">\psi</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\omega')">ω <span class="symbol-latex">\omega</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\Gamma')">Γ <span class="symbol-latex">\Gamma</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\Delta')">Δ <span class="symbol-latex">\Delta</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\Theta')">Θ <span class="symbol-latex">\Theta</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\Lambda')">Λ <span class="symbol-latex">\Lambda</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\Xi')">Ξ <span class="symbol-latex">\Xi</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\Pi')">Π <span class="symbol-latex">\Pi</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\Sigma')">Σ <span class="symbol-latex">\Sigma</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\Phi')">Φ <span class="symbol-latex">\Phi</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\Psi')">Ψ <span class="symbol-latex">\Psi</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\Omega')">Ω <span class="symbol-latex">\Omega</span></div>
+            </div>
+        </div>
+        
+        <div id="flechas" class="tab-content">
+            <div class="symbols-grid">
+                <div class="symbol-btn" onclick="insertSymbol('\\leftarrow')">← <span class="symbol-latex">\leftarrow</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\rightarrow')">→ <span class="symbol-latex">\rightarrow</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\uparrow')">↑ <span class="symbol-latex">\uparrow</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\downarrow')">↓ <span class="symbol-latex">\downarrow</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\leftrightarrow')">↔ <span class="symbol-latex">\leftrightarrow</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\Leftarrow')">⇐ <span class="symbol-latex">\Leftarrow</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\Rightarrow')">⇒ <span class="symbol-latex">\Rightarrow</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\Uparrow')">⇑ <span class="symbol-latex">\Uparrow</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\Downarrow')">⇓ <span class="symbol-latex">\Downarrow</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\Leftrightarrow')">⇔ <span class="symbol-latex">\Leftrightarrow</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\mapsto')">↦ <span class="symbol-latex">\mapsto</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\hookleftarrow')">↩ <span class="symbol-latex">\hookleftarrow</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\hookrightarrow')">↪ <span class="symbol-latex">\hookrightarrow</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\nearrow')">↗ <span class="symbol-latex">\nearrow</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\searrow')">↘ <span class="symbol-latex">\searrow</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\swarrow')">↙ <span class="symbol-latex">\swarrow</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\nwarrow')">↖ <span class="symbol-latex">\nwarrow</span></div>
+            </div>
+        </div>
+        
+        <div id="otros" class="tab-content">
+            <div class="symbols-grid">
+                <div class="symbol-btn" onclick="insertSymbol('\\S')">§ <span class="symbol-latex">\S</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\dag')">† <span class="symbol-latex">\dag</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\ddag')">‡ <span class="symbol-latex">\ddag</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\copyright')">© <span class="symbol-latex">\copyright</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\pounds')">£ <span class="symbol-latex">\pounds</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\yen')">¥ <span class="symbol-latex">\yen</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\euro')">€ <span class="symbol-latex">\euro</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\degree')">° <span class="symbol-latex">\degree</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\textbullet')">• <span class="symbol-latex">\textbullet</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\textregistered')">® <span class="symbol-latex">\textregistered</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\texttrademark')">™ <span class="symbol-latex">\texttrademark</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\textellipsis')">… <span class="symbol-latex">\textellipsis</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\textasciicircum')">^ <span class="symbol-latex">\textasciicircum</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\textasciitilde')">~ <span class="symbol-latex">\textasciitilde</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\textbackslash')">\ <span class="symbol-latex">\textbackslash</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\{')">{ <span class="symbol-latex">\{</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\}')">} <span class="symbol-latex">\}</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\_')">_ <span class="symbol-latex">\_</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\%')">% <span class="symbol-latex">\%</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\#')"># <span class="symbol-latex">\#</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\&')">& <span class="symbol-latex">\&</span></div>
+                <div class="symbol-btn" onclick="insertSymbol('\\$')">$ <span class="symbol-latex">\$</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabName) {
+            // Oculta todos los contenidos de pestañas
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            
+            // Desactiva todas las pestañas
+            const tabs = document.getElementsByClassName('tab');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            
+            // Muestra el contenido de la pestaña actual y activa la pestaña
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        
+        function insertSymbol(symbol) {
+    try {
+        // 1. Intenta insertar directamente en el editor (funciona en la mayoría de casos)
+        const editor = document.querySelector('.cm-content');
+        
+        if (editor) {
+            // Enfoca el editor
+            editor.focus();
+            
+            // Usa la API de CodeMirror si está disponible (Overleaf v2/v3)
+            if (window.ace && window.ace.edit) {
+                const aceEditor = window.ace.edit('editor');
+                aceEditor.insert(symbol);
+            } 
+            // Método alternativo para versiones recientes de Overleaf
+            else if (editor.cmView) {
+                const cm = editor.cmView.view;
+                cm.dispatch({
+                    changes: {
+                        from: cm.state.selection.main.head,
+                        insert: symbol
+                    }
+                });
+            }
+            // Fallback para navegadores modernos
+            else {
+                document.execCommand('insertText', false, symbol);
+            }
+            
+            console.log(`Símbolo insertado: ${symbol}`);
+            return;
+        }
+        
+        // 2. Fallback: Copiar al portapapeles
+        navigator.clipboard.writeText(symbol).then(() => {
+            console.log(`"${symbol}" copiado al portapapeles`);
+            // Muestra notificación flotante en lugar de alert()
+            showNotification(`✔ ${symbol} copiado`, 2000);
+        }).catch(err => {
+            console.error("Error al copiar:", err);
+            // Fallback extremo: prompt()
+            prompt("Copie este símbolo manualmente:", symbol);
+        });
+        
+    } catch (error) {
+        console.error("Error en insertSymbol():", error);
+        // Último recurso: abre una pestaña con los símbolos LaTeX
+        window.open(`https://oeis.org/wiki/List_of_LaTeX_mathematical_symbols#Binary_operators`);
+    }
+}
+
+// Función auxiliar para notificaciones elegantes
+function showNotification(message, duration) {
+    const notification = document.createElement('div');
+    notification.style = `
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        padding: 12px;
+        background: #4CAF50;
+        color: white;
+        border-radius: 4px;
+        z-index: 9999;
+        animation: fadeIn 0.3s;
+    `;
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'fadeOut 0.3s';
+        setTimeout(() => notification.remove(), 300);
+    }, duration);
+}
+
+    </script>
+</body>
+</html>
